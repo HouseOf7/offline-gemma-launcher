@@ -19,9 +19,9 @@ This is a small, free, open-source launcher from AxiaLab. You bring the drive an
 We have run it on two Windows laptops so far, so take this as a guide:
 
 - **64-bit Windows** on an Intel or AMD processor, which is what most PCs have. PCs with an ARM processor are not covered yet.
-- **Memory:** 16 GB is comfortable. With 8 GB it is tight: the smaller model needs about 3.7 GB free, so close other programs first. If nothing fits, the launcher says so and starts nothing.
+- **Memory:** a PC with 16 GB in total is comfortable. One with 8 GB can run only the smaller model, unless it has an NVIDIA card with 8 GB, and it is tight, because Windows and your browser use some of that too. Close other programs first. If nothing fits, the launcher says so and starts nothing. Step 2 shows what each model needs.
 - **A USB 3 drive and port**, if you can. The model is several gigabytes and loads from the drive each time, which takes a few minutes, and longer on an older, slower drive.
-- **No graphics card needed.** An NVIDIA card makes it much faster.
+- **No graphics card needed.** An NVIDIA card with enough free memory makes it much faster. The launcher doesn't use AMD or Intel graphics: on those PCs the model runs on the processor and in system RAM.
 
 Two basics also have to be on the PC already. Many PCs have them, and the launcher never installs either one:
 
@@ -75,14 +75,18 @@ These are release b13559, the one we tested. Newer ones are on the [releases pag
 
 Download one or both of these and put them in the drive's `models` folder. Each link starts the download from Hugging Face, from ggml-org, the makers of llama.cpp. They are the exact files we tested, and their checksums are already in this kit.
 
-| Download | Size | For |
-|---|---|---|
-| [**gemma-4-E4B-it-Q4_0.gguf**](https://huggingface.co/ggml-org/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-Q4_0.gguf) | 4.59 GB | **Start here.** PCs with 16 GB of memory, with or without a graphics card, or an NVIDIA card with 8 GB |
-| [**gemma-4-E2B-it-Q4_0.gguf**](https://huggingface.co/ggml-org/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-Q4_0.gguf) | 2.84 GB | PCs with 8 GB of memory |
+| Download | Size | Free memory it needs | Whole PC |
+|---|---|---|---|
+| [**gemma-4-E4B-it-Q4_0.gguf**](https://huggingface.co/ggml-org/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-Q4_0.gguf) **Start here** | 4.59 GB | about 6 GB, on an NVIDIA card or in system RAM | 16 GB of RAM in total |
+| [**gemma-4-E2B-it-Q4_0.gguf**](https://huggingface.co/ggml-org/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-Q4_0.gguf) | 2.84 GB | about 4 GB, on an NVIDIA card or in system RAM | 8 GB of RAM in total, tight |
+
+"Free" means not in use when you start. "Whole PC" is all the RAM the PC has, and it is higher because Windows and your browser need some too, and the launcher always leaves at least 4 GB for them. Some 8 GB PCs set part of their RAM aside for built-in graphics. If that leaves less than about 7.7 GB in total, E2B won't fit either, and the launcher says so and starts nothing.
+
+*If you have an NVIDIA card,* the model goes in the card's own memory, and some of that is always in use. In practice you want a card with 8 GB for E4B, or 6 GB for E2B. The PC still needs some system RAM free: about 3 GB for E4B, or 2.5 GB for E2B.
 
 With both on the drive, the launcher picks the one that suits the PC you plug into. To read about a model first, see its page: [E4B](https://huggingface.co/ggml-org/gemma-4-E4B-it-GGUF), [E2B](https://huggingface.co/ggml-org/gemma-4-E2B-it-GGUF).
 
-You can use other models in **GGUF** format too. Gemma 4 12B, for example, is about 7.1 to 7.7 GB at this level of compression, and wants 16 GB or more of free memory, or a graphics card with 12 GB or more. We haven't tested it.
+You can use other models in **GGUF** format too. Gemma 4 12B, for example, is about 7.1 to 7.7 GB at this level of compression. It needs about 9 GB of free system RAM, or an NVIDIA card with 12 GB. We haven't tested it.
 
 The "E" stands for *effective* parameters: these models are built to run on everyday laptops. Model files come in several levels of compression, shown in the file name. **Q4_K_M** is usually the best balance of quality and size. **Q4_0** can be a little faster on some processors, and it is the one we tested.
 
@@ -135,7 +139,7 @@ Options: `-Ctx N` sets the context length (default 4096 tokens, capped at 16384)
 1. **It checks the computer:** total memory, memory free right now, processor type, and free memory on an NVIDIA graphics card, if there is one and your llama.cpp build can use it.
 2. **It keeps room for your system:** at least 4 GB, or a quarter of total memory if that is more, is never used for the model, so the computer stays responsive.
 3. **It estimates what each model needs:** about 1.1 x the file size, plus 0.5 GB, plus about 0.25 GB per 4,096 tokens of context.
-4. **It puts the graphics card first.** It takes the largest model that fits completely in the card's free memory, as long as enough ordinary memory is free too (half the file size plus 1 GB). If none does, it takes the largest that fits in system memory. A smaller model on the card is many times faster than a bigger one without it: the same model gave us about 61 tokens a second on a laptop's card and about 9 without it. A model is never split between the two.
+4. **It puts the graphics card first.** It takes the largest model that fits completely in the card's free memory with a tenth of it to spare, as long as enough ordinary memory is free too (half the file size plus 1 GB). If none does, it takes the largest that fits in system memory. A smaller model on the card is many times faster than a bigger one without it: the same model gave us about 61 tokens a second on a laptop's card and about 9 without it. A model is never split between the two.
 5. **It checks that file.** If the checksum is wrong or missing, it moves on to the next model in that order.
 6. **It starts `llama-server` for this computer only**, with the two settings explained under "Privacy and safety".
 7. **It opens your browser when the model is ready.** It asks the server once a second whether the model has loaded, and opens the chat page only when the answer is yes. If the server stops first, no browser opens.
