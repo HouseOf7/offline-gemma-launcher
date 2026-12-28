@@ -1,19 +1,32 @@
 # AxiaLab Offline Gemma Launcher (v0.5)
 
-Run an open Gemma model from your own USB drive, on your own Windows PC, with no internet connection and nothing sent anywhere.
+An easy way to have your personal AI and your files with you for offline emergencies and privacy. It can be used with most Windows PCs.
+
+It runs an open Gemma model from your own USB drive, on the PC you plug it into, with no internet connection. What you type stays on that PC, unless you turn on one of the chat page's online extras.
 
 **This version is for Windows.** A Mac version is planned.
 
-**Nothing gets installed on the computer.** The launcher, the engine that runs the model (llama.cpp) and the Gemma model itself all stay on the USB drive and run from there. The computer lends only what it already has: its processor or graphics card, its memory while the model runs, and its web browser. The one file the launcher writes is a list of model files it has already checked, and that stays on the drive too. Your browser may keep your chats (see "Privacy and safety").
+**Nothing gets installed on the computer.** The launcher, the engine that runs the model (llama.cpp) and the Gemma model itself all stay on the USB drive and run from there. The computer lends only what it already has: its processor or graphics card, its memory while the model runs, and its web browser. The one file the launcher writes is a list of model files it has already checked, and that stays on the drive too.
 
-Two basics have to be on the PC already. Many PCs have them, and the launcher never installs either one:
-
-- **Microsoft's Visual C++ runtime**, which llama.cpp relies on. If Windows says `VCRUNTIME140.dll` or `MSVCP140.dll` is missing, it's a free download from Microsoft: search Microsoft's site for "Visual C++ Redistributable" and choose X64.
-- **The NVIDIA driver**, version 580 or newer, only if you want to use an NVIDIA graphics card.
+**Your chats stay in the browser of the PC you used, not on the drive.** On a PC that isn't yours, use a private window, and see "Where your chats are kept" below. Files you put on the drive do travel with you, but the drive is not locked, so anyone who finds it can open them.
 
 This is a small, free, open-source launcher from AxiaLab. You bring the drive and download the model yourself. The launcher checks your computer first, picks a model on the drive that fits it safely and passes its file check, starts a chat server that only your own computer can reach, and opens the chat page in your browser when the model is ready.
 
 **What it is not:** v0.5 has no installer, no auto-updater, and no support promises. It is a starting point you can read in a few minutes. The scripts are plain text, and you are encouraged to read them before you run them.
+
+## What the PC needs
+
+We have run it on two Windows laptops so far, so take this as a guide:
+
+- **64-bit Windows** on an Intel or AMD processor, which is what most PCs have. PCs with an ARM processor are not covered yet.
+- **Memory:** 16 GB is comfortable. With 8 GB it is tight: the smaller model needs about 3.7 GB free, so close other programs first. If nothing fits, the launcher says so and starts nothing.
+- **A USB 3 drive and port**, if you can. The model is several gigabytes and loads from the drive each time, which takes a few minutes, and longer on an older, slower drive.
+- **No graphics card needed.** An NVIDIA card makes it much faster.
+
+Two basics also have to be on the PC already. Many PCs have them, and the launcher never installs either one:
+
+- **Microsoft's Visual C++ runtime**, which llama.cpp relies on. If Windows says `VCRUNTIME140.dll` or `MSVCP140.dll` is missing, it's a free download from Microsoft: search Microsoft's site for "Visual C++ Redistributable" and choose X64.
+- **The NVIDIA driver**, version 580 or newer, only if you want to use an NVIDIA graphics card.
 
 ## What's on the drive
 
@@ -43,28 +56,33 @@ Then copy everything in this kit onto the drive, keeping the folders as they are
 
 ### Step 1: Get llama.cpp
 
-Download a release of llama.cpp from its official GitHub releases page (github.com/ggml-org/llama.cpp/releases). Use **release b12339 (November 12, 2026) or newer**. Older ones cannot keep other websites away from the model (see "Privacy and safety"), and the launcher will refuse to start them. We tested with b13559. In the drive's `bin` folder, make a new folder named `windows-x64`. Then choose the build that suits your PC and unzip it into that folder:
+In the drive's `bin` folder, make a new folder named `windows-x64`. Then download the engine that suits your PC, from llama.cpp's official GitHub page, and unzip it into that folder:
 
-| Your PC | Which build |
+| Your PC | Download |
 |---|---|
-| No NVIDIA graphics card | Windows x64 (CPU) |
-| An NVIDIA graphics card | Windows x64 (CUDA), **both** downloads: see below |
+| No NVIDIA graphics card | [Windows x64 (CPU)](https://github.com/ggml-org/llama.cpp/releases/download/b13559/llama-b13559-bin-win-cpu-x64.zip), 28 MB |
+| An NVIDIA graphics card | **Both** of these: [Windows x64 (CUDA 13)](https://github.com/ggml-org/llama.cpp/releases/download/b13559/llama-b13559-bin-win-cuda-13.5-x64.zip), 240 MB, and [CUDA 13.5 DLLs](https://github.com/ggml-org/llama.cpp/releases/download/b13559/cudart-llama-bin-win-cuda-13.5-x64.zip), 426 MB |
+
+These are release b13559, the one we tested. Newer ones are on the [releases page](https://github.com/ggml-org/llama.cpp/releases). Don't use one older than b12339 (November 12, 2026): it cannot keep other websites away from the model (see "Privacy and safety"), and the launcher will refuse to start it.
 
 `llama-server.exe` must end up directly inside `bin/windows-x64/`, together with the files that came with it, and not in another folder inside that one.
 
 **This kit does not include llama.cpp; you add it yourself.** Without it, the launcher says `llama-server.exe not found` and stops.
 
-*For an NVIDIA graphics card,* the release page lists two files side by side: the CUDA build, and the matching "CUDA DLLs" (its name starts with `cudart`). Unzip **both** into `bin/windows-x64/`. Together they are about 640 MB for CUDA 13, which needs NVIDIA driver 580 or newer. The CUDA build contains everything the CPU build does, so the same drive should still run on PCs without an NVIDIA card. If the card is there but this build is not, the launcher says so and uses system memory.
+*For an NVIDIA graphics card,* unzip **both** downloads into `bin/windows-x64/`. CUDA 13 needs NVIDIA driver 580 or newer. The CUDA build contains everything the CPU build does, so the same drive should still run on PCs without an NVIDIA card. If the card is there but this build is not, the launcher says so and uses system memory.
 
 ### Step 2: Get a Gemma model
 
-Download one or more Gemma 4 models in **GGUF** format and put the `.gguf` files in `models/`. A good starting pair is E4B and E2B: you can keep several on one drive, and the launcher picks the one that suits the computer you plug into. The files we tested are the Q4_0 ones from ggml-org, the makers of llama.cpp, on Hugging Face: `ggml-org/gemma-4-E4B-it-GGUF` and `ggml-org/gemma-4-E2B-it-GGUF`.
+Download one or both of these and put them in the drive's `models` folder. Each link starts the download from Hugging Face, from ggml-org, the makers of llama.cpp. They are the exact files we tested, and their checksums are already in this kit.
 
-| Model | Size at Q4 | For |
+| Download | Size | For |
 |---|---|---|
-| **Gemma 4 E4B** | about 4.6 to 5 GB | most computers: start here |
-| **Gemma 4 E2B** | about 2.8 to 3.1 GB | laptops with 8 GB of memory |
-| Gemma 4 12B | about 7.1 to 7.7 GB | optional: 16 GB or more of free memory, or a graphics card with 12 GB or more |
+| [**gemma-4-E4B-it-Q4_0.gguf**](https://huggingface.co/ggml-org/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-Q4_0.gguf) | 4.59 GB | **Start here.** PCs with 16 GB of memory, with or without a graphics card, or an NVIDIA card with 8 GB |
+| [**gemma-4-E2B-it-Q4_0.gguf**](https://huggingface.co/ggml-org/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-Q4_0.gguf) | 2.84 GB | PCs with 8 GB of memory |
+
+With both on the drive, the launcher picks the one that suits the PC you plug into. To read about a model first, see its page: [E4B](https://huggingface.co/ggml-org/gemma-4-E4B-it-GGUF), [E2B](https://huggingface.co/ggml-org/gemma-4-E2B-it-GGUF).
+
+You can use other models in **GGUF** format too. Gemma 4 12B, for example, is about 7.1 to 7.7 GB at this level of compression, and wants 16 GB or more of free memory, or a graphics card with 12 GB or more. We haven't tested it.
 
 The "E" stands for *effective* parameters: these models are built to run on everyday laptops. Model files come in several levels of compression, shown in the file name. **Q4_K_M** is usually the best balance of quality and size. **Q4_0** can be a little faster on some processors, and it is the one we tested.
 
@@ -142,7 +160,9 @@ If other programs are using memory, the limit is lower: the launcher only counts
 
 ## Privacy and safety
 
-The launcher makes no connections to the internet or to other computers. The only address it talks to is the model server on your own computer. Your conversations stay on the computer you're using.
+The launcher makes no connections to the internet or to other computers. The only address it talks to is the model server on your own computer, and your messages go only there.
+
+The chat page is part of llama.cpp. It has some optional extras, such as web search tools and sharing a chat to Hugging Face. Those use the internet, and they stay off unless you turn them on or use them.
 
 **Other computers cannot connect.** The model server listens only on 127.0.0.1, an address that exists only inside your own computer.
 
@@ -155,7 +175,15 @@ curl.exe -s -o NUL -w "%{http_code}\n" http://127.0.0.1:8080/v1/models
 curl.exe -s -o NUL -w "%{http_code}\n" -H "Origin: http://example.com" http://127.0.0.1:8080/v1/models
 ```
 
-**What this does not protect against.** Other programs running on the same computer, and other people signed in to it, can still reach the model while it runs. So can browser extensions you have allowed to read every site. The chat page may also keep your chat history in that browser's storage. On a shared computer, use a private window or clear the history, and stop the server when you are done.
+**What this does not protect against.** Other programs running on the same computer, and other people signed in to it, can still reach the model while it runs. So can browser extensions you have allowed to read every site. On a shared computer, use a private window, and stop the launcher when you are done. The drive itself is not encrypted.
+
+### Where your chats are kept
+
+The chat page keeps your chats in the web browser of the PC you're using. They are not saved on the drive, so they don't follow you to the next PC, and they stay behind when you unplug.
+
+- **On a PC that isn't yours:** when the chat page opens, copy its address into a private window (InPrivate in Edge, Incognito in Chrome), close the first page, and chat there. Close the private window when you finish, and those chats are gone.
+- **To delete chats:** on the chat page, open **Settings**, then **Data**, and choose to delete all conversations. Do it while the launcher is still running, in the same browser you chatted in.
+- **To take chats with you:** on the same **Data** page, **Export** them and save the file on the drive. You can **Import** it on the next PC.
 
 ## Tested so far
 
@@ -173,6 +201,7 @@ Tests with stand-ins for the model, the server and the browser: the launcher scr
 ## Changes
 
 **v0.5** (December 2026)
+- README: direct download links, what the PC needs, and where your chats are kept.
 - Your browser opens the chat page by itself, once the model has finished loading. `-NoBrowser` turns that off.
 - If something else is already using the address, the launcher says so and stops, instead of failing later.
 
