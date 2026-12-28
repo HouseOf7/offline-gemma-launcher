@@ -43,7 +43,7 @@ Then copy everything in this kit onto the drive, keeping the folders as they are
 
 ### Step 1: Get llama.cpp
 
-Download a release of llama.cpp from its official GitHub releases page (github.com/ggml-org/llama.cpp/releases). Use **release b12339 (November 12, 2026) or newer**. Older ones cannot keep other websites away from the model (see "Privacy and safety"), and the launcher will refuse to start them. We tested with b13559. Choose the build that suits your PC and unzip it into `bin/windows-x64/`:
+Download a release of llama.cpp from its official GitHub releases page (github.com/ggml-org/llama.cpp/releases). Use **release b12339 (November 12, 2026) or newer**. Older ones cannot keep other websites away from the model (see "Privacy and safety"), and the launcher will refuse to start them. We tested with b13559. In the drive's `bin` folder, make a new folder named `windows-x64`. Then choose the build that suits your PC and unzip it into that folder:
 
 | Your PC | Which build |
 |---|---|
