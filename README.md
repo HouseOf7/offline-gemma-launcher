@@ -49,6 +49,8 @@ Download a release of llama.cpp from its official GitHub releases page (github.c
 
 Each folder must contain `llama-server` (on Windows, `llama-server.exe`) and the files that came with it.
 
+**This kit does not include any of these files; you add them yourself.** The drive only works on the kinds of computer you've added files for. To use it on a Mac, for example, download the Mac build and unzip it into the Mac folder in the table. Without it, the launcher opens on the Mac, says `llama-server not found`, and stops.
+
 *For an NVIDIA graphics card on Windows,* the release page lists two files side by side: the CUDA build, and the matching "CUDA DLLs" (its name starts with `cudart`). Unzip **both** into `bin/windows-x64/`. Together they are about 640 MB for CUDA 13, which needs NVIDIA driver 580 or newer. The CUDA build contains everything the CPU build does, so the same drive should still run on PCs without an NVIDIA card. If the card is there but this build is not, the launcher says so and uses system memory.
 
 *On a Mac:* macOS marks every program that comes from the internet, and blocks the ones whose makers haven't had them checked by Apple. Free software like llama.cpp is often in that group. The block doesn't mean something is wrong with it, and it doesn't prove it is safe either, so where you got it is what matters. If you downloaded it from llama.cpp's official release page, `Start-Mac.command` offers to clear the mark for that one folder and does nothing unless you type y. To do it by hand: `xattr -dr com.apple.quarantine bin/macos-arm64`.
@@ -173,7 +175,7 @@ Real runs, all on two Windows laptops with Gemma 4 models at Q4_0:
 
 Tests with stand-ins for the model, the server and the browser: both scripts, for choosing a model, damaged files, a slow start, a start that fails, and a computer with no browser.
 
-**Not tested yet:** any version on a real Mac or a Linux desktop, and models larger than E4B.
+**Not tested yet:** a full run on a Mac. On a real Mac, v0.5 opened, but it stopped there because that drive had no Mac build of llama.cpp on it, so no model has run on a Mac yet. Also not tested: a Linux desktop, and models larger than E4B.
 
 ## Changes
 
