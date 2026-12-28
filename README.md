@@ -2,6 +2,13 @@
 
 Run an open Gemma model from your own USB drive, on your own computer, with no internet connection and nothing sent anywhere.
 
+**Nothing gets installed on the computer.** The launcher, the engine that runs the model (llama.cpp) and the Gemma model itself all stay on the USB drive and run from there. The computer lends only what it already has: its processor or graphics card, its memory while the model runs, and its web browser. The one file the launcher writes is a list of model files it has already checked, and that stays on the drive too. Your browser may keep your chats (see "Privacy and safety").
+
+On Windows, two basics have to be on the PC already. Many PCs have them, and the launcher never installs either one:
+
+- **Microsoft's Visual C++ runtime**, which llama.cpp relies on. If Windows says `VCRUNTIME140.dll` or `MSVCP140.dll` is missing, it's a free download from Microsoft: search Microsoft's site for "Visual C++ Redistributable" and choose X64.
+- **The NVIDIA driver**, version 580 or newer, only if you want to use an NVIDIA graphics card.
+
 This is a small, free, open-source launcher from AxiaLab. You bring the drive and download the model yourself. The launcher checks your computer first, picks a model on the drive that fits it safely and passes its file check, starts a chat server that only your own computer can reach, and opens the chat page in your browser when the model is ready.
 
 **What it is not:** v0.5 has no installer, no auto-updater, and no support promises. It is a starting point you can read in a few minutes. Both scripts are plain text, and you are encouraged to read them before you run them.
